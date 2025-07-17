@@ -1,4 +1,5 @@
 
+import React, { useState } from 'react';
 import { Trophy, Target, Zap, Calendar, Award, Star } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Card, CardContent } from '@/components/ui/card';
