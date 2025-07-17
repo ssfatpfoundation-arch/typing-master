@@ -9,9 +9,11 @@ import WordWarrior from '@/components/games/WordWarrior';
 import TypeRacer from '@/components/games/TypeRacer';
 import StatsModal from '@/components/StatsModal';
 import AchievementsModal from '@/components/AchievementsModal';
+import AuthPage from '@/components/auth/AuthPage';
 
 const Index = () => {
-  const [currentView, setCurrentView] = useState('dashboard');
+  const [currentView, setCurrentView] = useState('auth');
+  const [user, setUser] = useState<any>(null);
   const [userStats, setUserStats] = useState({
     level: 1,
     xp: 750,
@@ -25,6 +27,48 @@ const Index = () => {
 
   const [showStats, setShowStats] = useState(false);
   const [showAchievements, setShowAchievements] = useState(false);
+
+  // Check if user is already logged in (in real app, this would check localStorage or token)
+  useEffect(() => {
+    const savedUser = localStorage.getItem('typingmaster_user');
+    if (savedUser) {
+      const userData = JSON.parse(savedUser);
+      setUser(userData);
+      setCurrentView('dashboard');
+      
+      // If user has assessment data, update stats
+      if (userData.assessment) {
+        setUserStats(prev => ({
+          ...prev,
+          wpm: userData.assessment.wpm,
+          accuracy: userData.assessment.accuracy,
+          level: userData.assessment.level === 'beginner' ? 1 : userData.assessment.level === 'intermediate' ? 3 : 5
+        }));
+      }
+    }
+  }, []);
+
+  const handleAuthComplete = (userData: any) => {
+    setUser(userData);
+    localStorage.setItem('typingmaster_user', JSON.stringify(userData));
+    setCurrentView('dashboard');
+    
+    // If user completed assessment, update stats
+    if (userData.assessment) {
+      setUserStats(prev => ({
+        ...prev,
+        wpm: userData.assessment.wpm,
+        accuracy: userData.assessment.accuracy,
+        level: userData.assessment.level === 'beginner' ? 1 : userData.assessment.level === 'intermediate' ? 3 : 5
+      }));
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('typingmaster_user');
+    setUser(null);
+    setCurrentView('auth');
+  };
 
   // Calculate level progress percentage
   const levelProgress = (userStats.xp / userStats.xpToNext) * 100;
@@ -89,9 +133,17 @@ const Index = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-yellow-400 to-purple-400 bg-clip-text text-transparent mb-4">
-            ⌨️ TypingMaster
-          </h1>
+          <div className="flex justify-between items-center mb-4">
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-yellow-400 to-purple-400 bg-clip-text text-transparent">
+              ⌨️ TypingMaster
+            </h1>
+            <div className="flex items-center space-x-4">
+              <span className="text-blue-200">Welcome, {user?.name}</span>
+              <Button onClick={handleLogout} variant="outline" size="sm">
+                Logout
+              </Button>
+            </div>
+          </div>
           <p className="text-xl text-blue-200">Level up your typing skills through epic challenges!</p>
         </div>
 
@@ -198,6 +250,10 @@ const Index = () => {
       <AchievementsModal open={showAchievements} onClose={() => setShowAchievements(false)} />
     </div>
   );
+
+  if (currentView === 'auth') {
+    return <AuthPage onAuthComplete={handleAuthComplete} />;
+  }
 
   if (currentView === 'practice') {
     return <TypingInterface onBack={() => setCurrentView('dashboard')} onStatsUpdate={setUserStats} />;
