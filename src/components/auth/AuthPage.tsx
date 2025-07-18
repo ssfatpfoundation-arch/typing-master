@@ -20,13 +20,45 @@ const AuthPage = ({ onAuthComplete }: AuthPageProps) => {
   const [userData, setUserData] = useState<any>(null);
 
   const handleLogin = (email: string, password: string) => {
-    // Mock login - in real app, this would call an API
-    const mockUserData = {
-      id: '1',
-      name: 'John Doe',
-      email: email,
-      isNewUser: false
-    };
+    // Check for demo accounts and set appropriate user data
+    let mockUserData;
+    
+    if (email === 'demo.beginner@typingmaster.com') {
+      mockUserData = {
+        id: 'demo-beginner',
+        name: 'Demo Beginner',
+        email: email,
+        isNewUser: false,
+        isDemoAccount: true,
+        assessment: {
+          wpm: 20,
+          accuracy: 85,
+          level: 'beginner' as const
+        }
+      };
+    } else if (email === 'demo.expert@typingmaster.com') {
+      mockUserData = {
+        id: 'demo-expert',
+        name: 'Demo Expert',
+        email: email,
+        isNewUser: false,
+        isDemoAccount: true,
+        assessment: {
+          wpm: 80,
+          accuracy: 98,
+          level: 'advanced' as const
+        }
+      };
+    } else {
+      // Regular user login
+      mockUserData = {
+        id: '1',
+        name: 'John Doe',
+        email: email,
+        isNewUser: false,
+        isDemoAccount: false
+      };
+    }
     
     setUserData(mockUserData);
     onAuthComplete(mockUserData);
@@ -38,7 +70,8 @@ const AuthPage = ({ onAuthComplete }: AuthPageProps) => {
       id: '2',
       name: name,
       email: email,
-      isNewUser: true
+      isNewUser: true,
+      isDemoAccount: false
     };
     
     setUserData(newUserData);

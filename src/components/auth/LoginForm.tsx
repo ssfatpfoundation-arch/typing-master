@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,6 +28,16 @@ const LoginForm = ({ onSwitchToRegister, onLogin }: LoginFormProps) => {
     setIsLoading(false);
   };
 
+  const fillDemoCredentials = (userType: 'beginner' | 'experienced') => {
+    if (userType === 'beginner') {
+      setEmail('demo.beginner@typingmaster.com');
+      setPassword('demo123');
+    } else {
+      setEmail('demo.expert@typingmaster.com');
+      setPassword('demo123');
+    }
+  };
+
   return (
     <Card className="w-full max-w-md mx-auto">
       <CardHeader className="text-center">
@@ -37,6 +47,38 @@ const LoginForm = ({ onSwitchToRegister, onLogin }: LoginFormProps) => {
         <p className="text-muted-foreground">Continue your typing journey</p>
       </CardHeader>
       <CardContent>
+        {/* Demo Account Section */}
+        <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800">
+          <h3 className="text-sm font-semibold text-blue-800 dark:text-blue-200 mb-2">
+            🎮 Demo Accounts for Testing
+          </h3>
+          <div className="space-y-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-full text-xs justify-start"
+              onClick={() => fillDemoCredentials('beginner')}
+            >
+              <User className="w-3 h-3 mr-2" />
+              Beginner User (20 WPM)
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-full text-xs justify-start"
+              onClick={() => fillDemoCredentials('experienced')}
+            >
+              <User className="w-3 h-3 mr-2" />
+              Expert User (80 WPM)
+            </Button>
+          </div>
+          <p className="text-xs text-blue-600 dark:text-blue-300 mt-2">
+            Click to auto-fill credentials, then login
+          </p>
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
