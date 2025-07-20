@@ -5,15 +5,19 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import TypingInterface from '@/components/TypingInterface';
+import LessonSelector from '@/components/lessons/LessonSelector';
+import LessonInterface from '@/components/lessons/LessonInterface';
 import WordWarrior from '@/components/games/WordWarrior';
 import TypeRacer from '@/components/games/TypeRacer';
 import StatsModal from '@/components/StatsModal';
 import AchievementsModal from '@/components/AchievementsModal';
 import AuthPage from '@/components/auth/AuthPage';
+import { getLessonById } from '@/data/lessons';
 
 const Index = () => {
   const [currentView, setCurrentView] = useState('auth');
   const [user, setUser] = useState<any>(null);
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
   const [userStats, setUserStats] = useState({
     level: 1,
     xp: 750,
@@ -22,7 +26,10 @@ const Index = () => {
     accuracy: 92,
     streak: 7,
     totalGames: 23,
-    totalWords: 1247
+    totalWords: 1247,
+    lessons: {},
+    achievements: [],
+    goals: []
   });
 
   const [showStats, setShowStats] = useState(false);
@@ -182,11 +189,11 @@ const Index = () => {
         {/* Action Buttons */}
         <div className="grid md:grid-cols-3 gap-6 mb-8">
           <Card className="bg-gradient-to-br from-green-600 to-green-700 border-green-500/50 hover:scale-105 transition-transform cursor-pointer"
-                onClick={() => setCurrentView('practice')}>
+                onClick={() => setCurrentView('lessons')}>
             <CardContent className="p-6 text-center">
               <Play className="w-12 h-12 mx-auto mb-4 text-white" />
-              <h3 className="text-xl font-bold text-white mb-2">Quick Practice</h3>
-              <p className="text-green-100">Jump right into typing practice</p>
+              <h3 className="text-xl font-bold text-white mb-2">Structured Lessons</h3>
+              <p className="text-green-100">Learn with guided curriculum</p>
             </CardContent>
           </Card>
 
@@ -253,6 +260,36 @@ const Index = () => {
 
   if (currentView === 'auth') {
     return <AuthPage onAuthComplete={handleAuthComplete} />;
+  }
+
+  if (currentView === 'lessons') {
+    return (
+      <LessonSelector 
+        onBack={() => setCurrentView('dashboard')} 
+        onSelectLesson={(lessonId) => {
+          setSelectedLessonId(lessonId);
+          setCurrentView('lesson');
+        }}
+        userStats={userStats}
+      />
+    );
+  }
+
+  if (currentView === 'lesson' && selectedLessonId) {
+    const lesson = getLessonById(selectedLessonId);
+    if (!lesson) {
+      setCurrentView('lessons');
+      return null;
+    }
+    
+    return (
+      <LessonInterface 
+        lesson={lesson}
+        onBack={() => setCurrentView('lessons')} 
+        onComplete={() => setCurrentView('lessons')}
+        onStatsUpdate={setUserStats}
+      />
+    );
   }
 
   if (currentView === 'practice') {
