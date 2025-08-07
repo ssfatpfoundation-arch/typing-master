@@ -215,25 +215,25 @@ const Index = () => {
       label: "Current WPM",
       value: userStats.wpm,
       icon: Zap,
-      color: "text-yellow-500",
+      color: "text-yellow-400",
     },
     {
       label: "Accuracy",
       value: `${userStats.accuracy}%`,
       icon: Target,
-      color: "text-green-500",
+      color: "text-green-400",
     },
     {
       label: "Streak",
       value: `${userStats.streak} days`,
       icon: Clock,
-      color: "text-blue-500",
+      color: "text-blue-400",
     },
     {
       label: "Level",
       value: userStats.level,
       icon: Trophy,
-      color: "text-purple-500",
+      color: "text-purple-400",
     },
   ];
 
@@ -243,17 +243,24 @@ const Index = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex justify-between items-center mb-4">
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-yellow-400 to-purple-400 bg-clip-text text-transparent">
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-yellow-300 to-purple-300 bg-clip-text text-transparent">
               ⌨️ TypingMaster
             </h1>
             <div className="flex items-center space-x-4">
-              <span className="text-blue-200">Welcome, {user?.name}</span>
-              <Button onClick={handleLogout} variant="outline" size="sm">
+              <span className="text-gray-100 font-medium">
+                Welcome, {user?.name}
+              </span>
+              <Button
+                onClick={handleLogout}
+                variant="outline"
+                size="sm"
+                className="bg-gray-800 text-white border-gray-600 hover:bg-gray-700 hover:border-gray-500 font-semibold"
+              >
                 Logout
               </Button>
             </div>
           </div>
-          <p className="text-xl text-blue-200">
+          <p className="text-xl text-gray-100 font-medium">
             Level up your typing skills through epic challenges!
           </p>
         </div>
@@ -269,7 +276,7 @@ const Index = () => {
           <CardContent>
             <div className="space-y-4">
               <div>
-                <div className="flex justify-between text-sm text-blue-200 mb-1">
+                <div className="flex justify-between text-sm text-gray-100 mb-1 font-medium">
                   <span>Progress to Level {userStats.level + 1}</span>
                   <span>
                     {userStats.xp}/{userStats.xpToNext} XP
@@ -291,7 +298,9 @@ const Index = () => {
                     <div className="text-2xl font-bold text-white">
                       {stat.value}
                     </div>
-                    <div className="text-sm text-blue-200">{stat.label}</div>
+                    <div className="text-sm text-gray-100 font-medium">
+                      {stat.label}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -310,7 +319,9 @@ const Index = () => {
               <h3 className="text-xl font-bold text-white mb-2">
                 Structured Lessons
               </h3>
-              <p className="text-green-100">Learn with guided curriculum</p>
+              <p className="text-gray-100 font-medium">
+                Learn with guided curriculum
+              </p>
             </CardContent>
           </Card>
 
@@ -321,7 +332,9 @@ const Index = () => {
             <CardContent className="p-6 text-center">
               <TrendingUp className="w-12 h-12 mx-auto mb-4 text-white" />
               <h3 className="text-xl font-bold text-white mb-2">View Stats</h3>
-              <p className="text-purple-100">Track your progress over time</p>
+              <p className="text-gray-100 font-medium">
+                Track your progress over time
+              </p>
             </CardContent>
           </Card>
 
@@ -334,7 +347,9 @@ const Index = () => {
               <h3 className="text-xl font-bold text-white mb-2">
                 Achievements
               </h3>
-              <p className="text-yellow-100">View your earned badges</p>
+              <p className="text-gray-100 font-medium">
+                View your earned badges
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -361,23 +376,25 @@ const Index = () => {
                     <h3 className="text-xl font-bold text-white mb-2">
                       {game.title}
                     </h3>
-                    <p className="text-blue-200 mb-4">{game.description}</p>
+                    <p className="text-gray-100 mb-4 font-medium">
+                      {game.description}
+                    </p>
                     <div className="space-y-2">
-                      <div className="text-sm text-blue-300">
-                        <span className="inline-block bg-blue-500/20 px-2 py-1 rounded">
+                      <div className="text-sm text-gray-100">
+                        <span className="inline-block bg-blue-500/20 px-2 py-1 rounded font-medium">
                           {game.difficulty}
                         </span>
                       </div>
-                      <div className="text-sm text-blue-300">
+                      <div className="text-sm text-gray-100 font-medium">
                         {game.estimatedTime}
                       </div>
                       {game.comingSoon && (
                         <>
-                          <div className="text-sm text-red-400 font-semibold">
+                          <div className="text-sm text-red-300 font-bold">
                             🔒 Locked
                           </div>
                           {game.unlockMessage && (
-                            <div className="text-xs text-red-300">
+                            <div className="text-xs text-red-200 font-medium">
                               {game.unlockMessage}
                             </div>
                           )}
@@ -409,7 +426,7 @@ const Index = () => {
                     <h3 className="text-lg font-bold text-white">
                       Letter Hunt
                     </h3>
-                    <p className="text-blue-200 text-sm mb-2">
+                    <p className="text-gray-100 text-sm mb-2 font-medium">
                       Complete all beginner lessons to unlock this
                       pattern-finding game
                     </p>
@@ -418,7 +435,7 @@ const Index = () => {
                         value={getLessonProgress("beginner").percentage}
                         className="flex-1 h-2"
                       />
-                      <span className="text-xs text-blue-300 min-w-max">
+                      <span className="text-xs text-gray-100 min-w-max font-medium">
                         {getLessonProgress("beginner").completed} /{" "}
                         {getLessonProgress("beginner").total}
                       </span>
@@ -427,7 +444,7 @@ const Index = () => {
                   <Button
                     onClick={() => setCurrentView("lessons")}
                     size="sm"
-                    className="bg-green-600 hover:bg-green-700"
+                    className="bg-green-600 hover:bg-green-700 text-white font-semibold"
                   >
                     Continue
                   </Button>
@@ -441,7 +458,7 @@ const Index = () => {
                     <h3 className="text-lg font-bold text-white">
                       Word Warrior
                     </h3>
-                    <p className="text-blue-200 text-sm mb-2">
+                    <p className="text-gray-100 text-sm mb-2 font-medium">
                       Complete all intermediate lessons to unlock this
                       action-packed game
                     </p>
@@ -450,7 +467,7 @@ const Index = () => {
                         value={getLessonProgress("intermediate").percentage}
                         className="flex-1 h-2"
                       />
-                      <span className="text-xs text-blue-300 min-w-max">
+                      <span className="text-xs text-gray-100 min-w-max font-medium">
                         {getLessonProgress("intermediate").completed} /{" "}
                         {getLessonProgress("intermediate").total}
                       </span>
@@ -459,7 +476,7 @@ const Index = () => {
                   <Button
                     onClick={() => setCurrentView("lessons")}
                     size="sm"
-                    className="bg-yellow-600 hover:bg-yellow-700"
+                    className="bg-yellow-600 hover:bg-yellow-700 text-white font-semibold"
                     disabled={!isLetterHuntUnlocked}
                   >
                     {isLetterHuntUnlocked ? "Continue" : "Locked"}
@@ -472,7 +489,7 @@ const Index = () => {
                   <div className="text-3xl">🏎️</div>
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-white">Type Racer</h3>
-                    <p className="text-blue-200 text-sm mb-2">
+                    <p className="text-gray-100 text-sm mb-2 font-medium">
                       Complete all advanced lessons to unlock this high-speed
                       challenge
                     </p>
@@ -481,7 +498,7 @@ const Index = () => {
                         value={getLessonProgress("advanced").percentage}
                         className="flex-1 h-2"
                       />
-                      <span className="text-xs text-blue-300 min-w-max">
+                      <span className="text-xs text-gray-100 min-w-max font-medium">
                         {getLessonProgress("advanced").completed} /{" "}
                         {getLessonProgress("advanced").total}
                       </span>
@@ -490,7 +507,7 @@ const Index = () => {
                   <Button
                     onClick={() => setCurrentView("lessons")}
                     size="sm"
-                    className="bg-red-600 hover:bg-red-700"
+                    className="bg-red-600 hover:bg-red-700 text-white font-semibold"
                     disabled={!isWordWarriorUnlocked}
                   >
                     {isWordWarriorUnlocked ? "Continue" : "Locked"}
@@ -506,7 +523,7 @@ const Index = () => {
                     <h3 className="text-xl font-bold text-white mb-2">
                       All Games Unlocked!
                     </h3>
-                    <p className="text-green-200">
+                    <p className="text-gray-100 font-medium">
                       You've mastered all lesson difficulties. Enjoy all the
                       mini-games!
                     </p>
