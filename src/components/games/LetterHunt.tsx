@@ -32,7 +32,7 @@ const LetterHunt = ({ onBack, onStatsUpdate }) => {
   useEffect(() => {
     try {
       audioContextRef.current = new (window.AudioContext ||
-        (window as any).webkitAudioContext)();
+        window.webkitAudioContext)();
     } catch (error) {
       console.log("Web Audio API not supported");
     }
@@ -561,7 +561,7 @@ const LetterHunt = ({ onBack, onStatsUpdate }) => {
         </Card>
       </div>
 
-      <style>{`
+      <style jsx>{`
         @keyframes float-up {
           0% {
             transform: translateY(0) scale(1);

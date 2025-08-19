@@ -896,7 +896,7 @@ const LessonInterface = ({
         )}
       </div>
 
-      <style>{`
+      <style jsx>{`
         @keyframes float-up {
           0% {
             transform: translateY(0) scale(1);
